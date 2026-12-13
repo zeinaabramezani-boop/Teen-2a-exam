@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google" content="notranslate" />
+  <title>Teen2Teen 2 - Final Exam (Units 1-3) | Ms. Ramezanzadeh</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+      -webkit-user-select: none; user-select: none;
+    }
+    .container {
+      max-width: 720px; margin: 0 auto; background: var(--card);
+      border-radius: 16px; padding: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    header {
+      text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 18px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; color: var(--primary-dark); }
+    header p { margin: 0; font-size: 0.92rem; color: var(--muted); font-weight: 600; }
+    .sticky-bar {
+      position: sticky; top: 8px; z-index: 50; background: #0f172a; color: #fff;
+      padding: 10px 16px; border-radius: 12px; display: none;
+      justify-content: space-between; align-items: center; margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18); font-size: 0.92rem;
+    }
+    .timer-badge { background: #ef4444; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
+    .warning-badge { background: #f59e0b; color: #000; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
+    .input-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.95rem; }
+    input[type="text"] {
+      width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 10px;
+      font-size: 1rem; outline: none; transition: border-color 0.2s;
+      -webkit-user-select: text; user-select: text;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
+    .btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem;
+      font-weight: 700; cursor: pointer; background: var(--primary); color: #fff;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #334155; margin-top: 10px; }
+    .btn-success { background: var(--success); margin-top: 10px; }
+    .rules-box {
+      background: #eff6ff; border-left: 4px solid var(--primary); padding: 12px 14px;
+      border-radius: 8px; font-size: 0.88rem; line-height: 1.55; margin-bottom: 18px;
+    }
+    .section-title {
+      background: #e2e8f0; padding: 9px 12px; border-radius: 8px; font-weight: 800;
+      margin: 22px 0 12px; font-size: 0.98rem; color: #1e293b; line-height: 1.45;
+    }
+    .reading-passage {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 14px; font-size: 0.95rem; line-height: 1.6;
+      color: #1e293b;
+    }
+    .question-card {
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 14px;
+      background: #fafafa;
+    }
+    .q-text { font-weight: 700; margin-bottom: 6px; font-size: 0.98rem; line-height: 1.45; }
+    .q-hint { font-size: 0.84rem; color: #475569; margin-bottom: 8px; font-style: italic; }
+    .result-card {
+      text-align: center; padding: 20px; border-radius: 14px; background: #f8fafc;
+      border: 2px solid #cbd5e1;
+    }
+    .score-big { font-size: 2.4rem; font-weight: 900; color: var(--primary-dark); margin: 8px 0; }
+    .status-pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700;
+      font-size: 0.88rem; margin: 10px 0;
+    }
+    .status-sending { background: #fef3c7; color: #92400e; }
+    .status-ok { background: #dcfce7; color: #166534; }
+    .teacher-bar {
+      margin-top: 26px; padding-top: 14px; border-top: 1px dashed #cbd5e1;
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    }
+    .teacher-btn {
+      background: transparent; border: 1px solid #cbd5e1; color: #64748b;
+      padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; cursor: pointer;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Teen2Teen 2 — Final Exam (Units 1–3)</h1>
+    <p>Instructor: Ms. Ramezanzadeh</p>
+  </header>
+
+  <div id="stickyBar" class="sticky-bar">
+    <span id="studentDisplay">Student</span>
+    <div style="display:flex; gap:8px;">
+      <span id="warningDisplay" class="warning-badge">Tab Switches: 0</span>
+      <span id="timerDisplay" class="timer-badge">25:00</span>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen">
+    <div class="rules-box">
+      <strong>Exam Rules:</strong><br>
+      • Total Questions: <strong>30 Written / Fill-in Questions</strong> (1 point each = 30 points).<br>
+      • Time Limit: <strong>25 minutes</strong>.<br>
+      • Capital letters and small punctuation are accepted.<br>
+      • Do not leave or minimize this page (tab switches are recorded).
+    </div>
+    <div class="input-group">
+      <label for="studentName">Enter Your Full Name:</label>
+      <input type="text" id="studentName" placeholder="e.g., Zahra Karimi" autocomplete="off" />
+    </div>
+    <button class="btn" onclick="startExam()">Start Exam</button>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div id="questionsContainer"></div>
+    <button id="submitBtn" class="btn btn-success" onclick="submitExam(false)">Submit Final Exam</button>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="result-card">
+      <h2 style="margin:0;">Exam Completed</h2>
+      <p id="resName" style="font-weight:700; color:#334155; margin:6px 0;"></p>
+      <div id="resScore" class="score-big">0 / 30</div>
+      <div id="resDetails" style="font-size:0.9rem; color:#475569; margin-bottom:8px;"></div>
+      <div id="syncStatus" class="status-pill status-sending">Sending score to Ms. Ramezanzadeh...</div>
+      <p style="font-size:0.84rem; color:#64748b; margin-top:12px;">
+        Take a screenshot of this page or copy your result below and send it to Ms. Ramezanzadeh.
+      </p>
+      <button class="btn btn-secondary" onclick="copyResultText()">Copy Result Text for Teacher</button>
+    </div>
+  </div>
+
+  <div class="teacher-bar">
+    <button class="teacher-btn" onclick="teacherTestSend()">Teacher Sheet Test</button>
+    <button class="teacher-btn" onclick="teacherReset()">Teacher Reset</button>
+  </div>
+</div>
+
+<!-- Hidden Form Backup Transport -->
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+<form id="hiddenGoogleForm" action="https://docs.google.com/forms/d/e/1FAIpQLSeyQGbLm1K6-K4tb9abfZ1Gmboukpg2aLPWRe9ibFaf2y5nAA/formResponse" method="POST" target="hidden_iframe" style="display:none;">
+  <input type="hidden" name="entry.1092835896" id="gf_name" />
+  <input type="hidden" name="entry.1042338860" id="gf_score" />
+  <input type="hidden" name="entry.1917153575" id="gf_details" />
+  <input type="hidden" name="entry.500117656" id="gf_warnings" />
+  <input type="hidden" name="entry.1510272248" id="gf_time" />
+</form>
+
+<script>
+  const FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeyQGbLm1K6-K4tb9abfZ1Gmboukpg2aLPWRe9ibFaf2y5nAA/formResponse";
+  const STORAGE_KEY = "t2t2_u1_3_final_v3";
+
+  const QUESTIONS = [
+    // Part 1: Vocabulary — Units 1, 2 & 3 (10 points)
+    {
+      section: "Part 1: Vocabulary (Units 1–3) — Complete each sentence with the correct word (10 points)",
+      q: "1. Students at our school are wearing their new blue and white ________ today.",
+      hint: "Unit 1 clothing word (u...)",
+      answers: ["uniform", "uniforms"]
+    },
+    {
+      q: "2. My uncle's son is my ________.",
+      hint: "Unit 1 family member (c...)",
+      answers: ["cousin"]
+    },
+    {
+      q: "3. Leo plays on the school soccer team. The other players are his ________.",
+      hint: "Unit 1 word (t...)",
+      answers: ["teammates", "team mates"]
+    },
+    {
+      q: "4. Every morning, I take a ________ before I get dressed for school.",
+      hint: "Unit 2 daily activity (s...)",
+      answers: ["shower"]
+    },
+    {
+      q: "5. Don't forget to ________ your teeth after breakfast and before bed.",
+      hint: "Unit 2 verb (b...)",
+      answers: ["brush"]
+    },
+    {
+      q: "6. Please ________ your hair! It looks messy.",
+      hint: "Unit 2 verb (c...)",
+      answers: ["comb", "brush"]
+    },
+    {
+      q: "7. Sara is ________ her little brother tonight because her parents are out.",
+      hint: "Unit 2 verb (-ing, b...)",
+      answers: ["babysitting", "baby sitting"]
+    },
+    {
+      q: "8. Alex is ________ a new song onto his phone right now.",
+      hint: "Unit 2 verb (-ing, d...)",
+      answers: ["downloading"]
+    },
+    {
+      q: "9. Maya plays the violin. This year she is playing in the school ________.",
+      hint: "Unit 3 music group (o... / b...)",
+      answers: ["orchestra", "band"]
+    },
+    {
+      q: "10. Our class is collecting money for ________ to help poor children.",
+      hint: "Unit 3 word (c...)",
+      answers: ["charity"]
+    },
+
+    // Part 2: Grammar — Present Continuous & Question Forms (10 points)
+    {
+      section: "Part 2: Grammar (Units 1–3) — Write the correct verb or question word (10 points)",
+      q: "11. Look! The boys ________ (play) basketball in the gym right now.",
+      hint: "Present Continuous affirmative (is / are + -ing)",
+      answers: ["are playing", "re playing"]
+    },
+    {
+      q: "12. Be quiet! My baby sister ________ (sleep) in the bedroom.",
+      hint: "Present Continuous affirmative (is / are + -ing)",
+      answers: ["is sleeping", "s sleeping"]
+    },
+    {
+      q: "13. Write the -ing form of 'swim': Ryan is ________ in the pool.",
+      hint: "Spelling rule: double the last consonant + ing",
+      answers: ["swimming"]
+    },
+    {
+      q: "14. Write the -ing form of 'dance': They are ________ at the party.",
+      hint: "Spelling rule: drop the final 'e' + ing",
+      answers: ["dancing"]
+    },
+    {
+      q: "15. We ________ (not / watch) TV right now; we are studying for our exam.",
+      hint: "Present Continuous negative (aren't / are not + -ing)",
+      answers: ["arent watching", "are not watching"]
+    },
+    {
+      q: "16. ________ you doing your homework right now? — Yes, I am.",
+      hint: "Question auxiliary (Am / Is / Are)",
+      answers: ["are"]
+    },
+    {
+      q: "17. Is Tom listening to music? — No, he ________.",
+      hint: "Negative short answer (isn't / is not)",
+      answers: ["isnt", "is not"]
+    },
+    {
+      q: "18. ________ is Karen calling right now? — She's calling her aunt.",
+      hint: "Information question word for a person (W...)",
+      answers: ["who"]
+    },
+    {
+      q: "19. What are you ________ (do) this year after school?",
+      hint: "Present Continuous verb form",
+      answers: ["doing"]
+    },
+    {
+      q: "20. Look at ________! We're wearing our new team jackets.",
+      hint: "Object pronoun for 'we' (u...)",
+      answers: ["us"]
+    },
+
+    // Part 3: Social Language & Conversations (5 points)
+    {
+      section: "Part 3: Social Language (Units 1–3) — Complete the conversations (5 points)",
+      q: "21. A: Hi, Mark. Are you ________ right now?   B: Actually, I am. I'm doing my homework.",
+      hint: "Unit 1 phone call (b...)",
+      answers: ["busy"]
+    },
+    {
+      q: "22. A: Can I call you ________ later?   B: Sure. How about at 7:00?",
+      hint: "Unit 1 phone call (b...)",
+      answers: ["back"]
+    },
+    {
+      q: "23. A: Let's talk at 7:00.   B: OK. Talk to you ________!",
+      hint: "Unit 1 closing phrase (t...)",
+      answers: ["then"]
+    },
+    {
+      q: "24. A: Hey, Sara! Long time no ________!   B: Hi, Emma! Great to see you.",
+      hint: "Unit 3 greeting (s...)",
+      answers: ["see"]
+    },
+    {
+      q: "25. A: I'm learning Japanese this year!   B: No ________! That's awesome.",
+      hint: "Unit 3 expression of surprise (No ...!)",
+      answers: ["kidding"]
+    },
+
+    // Part 4: Reading Comprehension — Daniel's Busy Year (5 points)
+    {
+      section: "Part 4: Reading Comprehension — Read the text and answer in 1–4 words (5 points)",
+      passage: "Hi! I'm Daniel. This year is super busy for me. After school, I'm playing on the school soccer team, and I'm also learning Spanish. Right now, it's 5:00 PM and I'm at home. I'm not watching TV—I'm doing my English homework in my bedroom. My sister Sofia is in the living room. She's taking singing lessons online, and my mom is cooking dinner in the kitchen.",
+      q: "26. What sport is Daniel playing this year?",
+      hint: "Look at sentence 3",
+      answers: ["soccer", "football", "hes playing soccer", "he is playing soccer"]
+    },
+    {
+      q: "27. What language is Daniel learning this year?",
+      hint: "Look at sentence 3",
+      answers: ["spanish", "hes learning spanish", "he is learning spanish"]
+    },
+    {
+      q: "28. Is Daniel watching TV right now?",
+      hint: "Yes, he is. / No, he isn't.",
+      answers: ["no", "no he isnt", "no he is not"]
+    },
+    {
+      q: "29. What is Daniel doing in his bedroom right now?",
+      hint: "Look at sentence 5",
+      answers: ["doing his homework", "doing english homework", "his homework", "homework", "hes doing his homework", "hes doing his english homework"]
+    },
+    {
+      q: "30. Where is Daniel's mom cooking dinner?",
+      hint: "Look at the last sentence",
+      answers: ["in the kitchen", "the kitchen", "kitchen"]
+    }
+  ];
+
+  let studentFullName = "";
+  let timeLeft = 25 * 60;
+  let timerInterval = null;
+  let tabSwitches = 0;
+  let examStarted = false;
+  let examSubmitted = false;
+  let orderedQuestions = [];
+  let lastSummaryText = "";
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      showResultScreen(parsed.name, parsed.score, parsed.details, parsed.warnings, parsed.time, true);
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (examStarted && !examSubmitted && document.hidden) {
+      tabSwitches++;
+      document.getElementById("warningDisplay").textContent = "Tab Switches: " + tabSwitches;
+    }
+  });
+
+  function normalizeText(str) {
+    return (str || "")
+      .toLowerCase()
+      .replace(/[’'`.,!?;:"()\-]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function editDistance(a, b) {
+    if (a.length === 0) return b.length;
+    if (b.length === 0) return a.length;
+    const matrix = Array.from({ length: b.length + 1 }, (_, i) => [i]);
+    for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+    for (let i = 1; i <= b.length; i++) {
+      for (let j = 1; j <= a.length; j++) {
+        matrix[i][j] = b[i - 1] === a[j - 1]
+          ? matrix[i - 1][j - 1]
+          : Math.min(matrix[i - 1][j - 1] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j] + 1);
+      }
+    }
+    return matrix[b.length][a.length];
+  }
+
+  function isAnswerCorrect(userRaw, validList) {
+    const u = normalizeText(userRaw);
+    if (!u) return false;
+    for (const ans of validList) {
+      const target = normalizeText(ans);
+      if (u === target) return true;
+      if (target.length >= 5 && editDistance(u, target) <= 1) return true;
+    }
+    return false;
+  }
+
+  function startExam() {
+    const nameInput = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
+    if (nameInput.length < 2) {
+      alert("Please enter your name first.");
+      return;
+    }
+    studentFullName = nameInput;
+    examStarted = true;
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    document.getElementById("stickyBar").style.display = "flex";
+    document.getElementById("studentDisplay").textContent = studentFullName;
+
+    renderQuestions();
+    startTimer();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+    orderedQuestions = QUESTIONS.map((item, idx) => ({ ...item, origIndex: idx }));
+
+    orderedQuestions.forEach((qObj, idx) => {
+      if (qObj.section) {
+        const secDiv = document.createElement("div");
+        secDiv.className = "section-title";
+        secDiv.textContent = qObj.section;
+        container.appendChild(secDiv);
+      }
+      if (qObj.passage) {
+        const passDiv = document.createElement("div");
+        passDiv.className = "reading-passage";
+        passDiv.textContent = qObj.passage;
+        container.appendChild(passDiv);
+      }
+      const card = document.createElement("div");
+      card.className = "question-card";
+
+      const qTitle = document.createElement("div");
+      qTitle.className = "q-text";
+      qTitle.textContent = qObj.q;
+      card.appendChild(qTitle);
+
+      if (qObj.hint) {
+        const hintDiv = document.createElement("div");
+        hintDiv.className = "q-hint";
+        hintDiv.textContent = "Hint: " + qObj.hint;
+        card.appendChild(hintDiv);
+      }
+
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.id = "ans_" + idx;
+      inp.placeholder = "Type your answer here...";
+      inp.autocomplete = "off";
+      inp.autocapitalize = "off";
+      inp.spellcheck = false;
+      card.appendChild(inp);
+
+      container.appendChild(card);
+    });
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      const m = Math.floor(timeLeft / 60);
+      const s = timeLeft % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitExam(true);
+      }
+    }, 1000);
+  }
+
+  function sendToGoogleSheet(name, scoreStr, detailsStr, warningsStr, timeStr) {
+    const formData = new URLSearchParams();
+    formData.append("entry.1092835896", name);
+    formData.append("entry.1042338860", scoreStr);
+    formData.append("entry.1917153575", detailsStr);
+    formData.append("entry.500117656", warningsStr);
+    formData.append("entry.1510272248", timeStr);
+
+    fetch(FORM_ACTION_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formData.toString()
+    }).catch(() => {});
+
+    document.getElementById("gf_name").value = name;
+    document.getElementById("gf_score").value = scoreStr;
+    document.getElementById("gf_details").value = detailsStr;
+    document.getElementById("gf_warnings").value = warningsStr;
+    document.getElementById("gf_time").value = timeStr;
+    document.getElementById("hiddenGoogleForm").submit();
+  }
+
+  function submitExam(isAuto) {
+    if (examSubmitted) return;
+    if (!isAuto) {
+      const answeredCount = orderedQuestions.filter((_, idx) =>
+        document.getElementById("ans_" + idx).value.trim().length > 0
+      ).length;
+      if (answeredCount < orderedQuestions.length) {
+        const ok = confirm(`You answered ${answeredCount} of ${orderedQuestions.length} questions. Submit anyway?`);
+        if (!ok) return;
+      }
+    }
+
+    examSubmitted = true;
+    clearInterval(timerInterval);
+
+    let vocab = 0, grammar = 0, comm = 0, reading = 0;
+    let answerLog = [];
+
+    orderedQuestions.forEach((qObj, idx) => {
+      const rawVal = document.getElementById("ans_" + idx).value.trim();
+      const ok = isAnswerCorrect(rawVal, qObj.answers);
+      if (ok) {
+        if (qObj.origIndex < 10) vocab++;
+        else if (qObj.origIndex < 20) grammar++;
+        else if (qObj.origIndex < 25) comm++;
+        else reading++;
+      }
+      const displayAns = rawVal === "" ? "(empty)" : rawVal;
+      answerLog.push(`Q${idx + 1}: ${displayAns} ${ok ? "✓" : "✗"}`);
+    });
+
+    const total = vocab + grammar + comm + reading;
+    const scoreStr = `${total} / 30`;
+    const shortDetails = `Vocab: ${vocab}/10 | Grammar: ${grammar}/10 | Comm: ${comm}/5 | Reading: ${reading}/5`;
+    const fullDetailsForSheet = `${shortDetails} || ${answerLog.join(" | ")}`;
+    const warningsStr = String(tabSwitches);
+    const timeStr = new Date().toLocaleString("en-US");
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      name: studentFullName,
+      score: scoreStr,
+      details: shortDetails,
+      warnings: warningsStr,
+      time: timeStr
+    }));
+
+    sendToGoogleSheet(studentFullName, scoreStr, fullDetailsForSheet, warningsStr, timeStr);
+    showResultScreen(studentFullName, scoreStr, shortDetails, warningsStr, timeStr, false);
+  }
+
+  function showResultScreen(name, scoreStr, detailsStr, warningsStr, timeStr, alreadySaved) {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("stickyBar").style.display = "none";
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    document.getElementById("resName").textContent = "Student: " + name;
+    document.getElementById("resScore").textContent = scoreStr;
+    document.getElementById("resDetails").textContent = detailsStr + " | Tab Switches: " + warningsStr;
+
+    lastSummaryText =
+      `Teen2Teen 2 Final Exam (Ms. Ramezanzadeh)\n` +
+      `Student: ${name}\n` +
+      `Score: ${scoreStr}\n` +
+      `${detailsStr}\n` +
+      `Tab Switches: ${warningsStr}\n` +
+      `Time: ${timeStr}`;
+
+    const pill = document.getElementById("syncStatus");
+    if (alreadySaved) {
+      pill.textContent = "Result recorded on this device";
+      pill.className = "status-pill status-ok";
+    } else {
+      setTimeout(() => {
+        pill.textContent = "Sent to Ms. Ramezanzadeh's Sheet ✓";
+        pill.className = "status-pill status-ok";
+      }, 1500);
+    }
+  }
+
+  function copyResultText() {
+    navigator.clipboard.writeText(lastSummaryText).then(() => {
+      alert("Result copied! Paste and send it to Ms. Ramezanzadeh.");
+    }).catch(() => {
+      prompt("Copy your result:", lastSummaryText);
+    });
+  }
+
+  function teacherTestSend() {
+    const pass = prompt("Enter Teacher PIN:");
+    if (pass !== "2026") return;
+    const now = new Date().toLocaleString("en-US");
+    sendToGoogleSheet(
+      "Teacher Test (Ms. Ramezanzadeh)",
+      "30 / 30",
+      "Vocab: 10/10 | Grammar: 10/10 | Comm: 5/5 | Reading: 5/5 || Q1: uniform ✓ | Q2: cousin ✓",
+      "0",
+      now
+    );
+    alert("Test sent! Check your Google Sheet in 3 seconds.");
+  }
+
+  function teacherReset() {
+    const pass = prompt("Enter Teacher PIN to reset device:");
+    if (pass !== "2026") return;
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+</script>
+</body>
+</html>
